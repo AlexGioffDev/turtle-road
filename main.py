@@ -3,9 +3,10 @@ import time
 
 # Personal Classes
 from player import Player
+from car import Car
 
 screen = Screen()
-screen.bgcolor("white smoke")
+screen.colormode(255)
 screen.title("Cross Game!")
 screen.screensize(800, 800)
 screen.tracer(0)
@@ -17,9 +18,12 @@ player = Player()
 
 screen.onkey(player.move_up, "Up")
 
+car = Car()
+
 game_on = True
 
 while game_on:
+    car.move()
     screen.update()
     time.sleep(0.1)
 
