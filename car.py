@@ -11,7 +11,7 @@ class Car(Turtle):
         self.shapesize(random.randint(2, 3), random.randint(4, 8))
         self.color(self.random_color())
         self.penup()
-        self.goto(580, pos_y)
+        self.goto(620, pos_y)
 
     def random_color(self):
         r = random.randint(0, 220)
