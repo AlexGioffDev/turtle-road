@@ -4,14 +4,14 @@ import random
 
 class Car(Turtle):
 
-    def __init__(self):
+    def __init__(self, pos_y):
         super().__init__()
         self.shape("square")
         self.setheading(180)
-        self.shapesize(random.randint(2, 3), random.randint(3, 5))
+        self.shapesize(random.randint(2, 3), random.randint(4, 8))
         self.color(self.random_color())
         self.penup()
-        self.goto(580, random.randint(-520, 520))
+        self.goto(580, pos_y)
 
     def random_color(self):
         r = random.randint(0, 220)
@@ -21,4 +21,5 @@ class Car(Turtle):
         return (r, g, b)
 
     def move(self):
-        self.forward(20)
+        speed = random.randint(20, 40)
+        self.forward(speed)

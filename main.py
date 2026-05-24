@@ -18,12 +18,25 @@ player = Player()
 
 screen.onkey(player.move_up, "Up")
 
-car = Car()
+
+LINES = [-360, -240, -120, 120, 240, 360, 450, 0]
+cars = []
+
+for line in LINES:
+    car = Car(line)
+    cars.append(car)
+
 
 game_on = True
 
 while game_on:
-    car.move()
+    for car in cars:
+        car.move()
+        if car.xcor() < -720:
+            car.hideturtle()
+            cars.remove(car)
+
+    print(len(cars))
     screen.update()
     time.sleep(0.1)
 
